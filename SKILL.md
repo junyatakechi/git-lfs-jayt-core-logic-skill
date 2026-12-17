@@ -1,8 +1,8 @@
 ---
-name: git-lfs-jayt-core-logic-skill
+name: git-lfs-cloudflare-jayt-core-logic-skill
 description: "文脈: Git LFS と Cloudflare R2 による、バイナリアセットの安く効率の良い管理。種類: 中核判断。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.1.0"
+  skill-version: "0.1.1"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
