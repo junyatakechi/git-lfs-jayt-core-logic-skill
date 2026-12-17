@@ -47,9 +47,20 @@ R2 では、権限を「Object Read & Write」にし、対象をそのバケッ�
 
 間違えた鍵でも、プロキシは通るので、git は失敗と見なさず、保存した鍵を消さない。何度やり直しても、聞き直されずに403になる。保存先から消してから、もう一度行う。
 
-### 7. 鍵を替えたら、新しい `.lfsconfig` をcommitする。古いcommitは、手元の設定で開く
+### 7. 鍵は、新しいものを配り終えてから、古いものを無効にする
 
-git-lfs は、チェックアウトした時点の `.lfsconfig` を読む。鍵やプロキシを替えると、新しいcommitは新しい設定で動くが、古いcommitのチェックアウトは、古い設定のせいで失敗する。手元で `git config lfs.url` に新しいURLを入れると、`.lfsconfig` より優先されて開ける。古い鍵は、Cloudflare で無効にするまで使える。ファイルから消すだけ・履歴を書き換えるだけで、済んだとしない。
+1つのバケットに、使える鍵を同時に2つ以上持てる。次の順で替えると、取得と保存を止めずに済む。
+
+1. 外れる人を、先にリポジトリから外す。後にすると、新しい鍵も読まれる
+2. 同じバケットに、同じ権限の新しい鍵を作る
+3. 新しい鍵を `.lfsconfig` に書き、commitしてpushする
+4. 全員に取り込んでもらう。git-lfs は、チェックアウトした時点の `.lfsconfig` を読むので、作業中のブランチにも取り込む
+5. 全員が取り込んだら、Cloudflare で古い鍵を削除する
+6. 新しい場所へcloneし、実体が来ることを確かめる
+
+漏れたときは、取得と保存が止まっても、古い鍵の削除を先に行う。ファイルから消すだけ・履歴を書き換えるだけで、済んだとしない。
+
+替えたあとに古いcommitを開くと、古い鍵を使って失敗する。手元で `git config lfs.url` に新しいURLを入れると、`.lfsconfig` より優先されて開ける。
 
 ### 8. 鍵まで書くと、鍵の入ったURLが、エラー文と `.git/config` にも出る
 
@@ -85,11 +96,11 @@ git config -f .lfsconfig lfs.locksverify false
 git config -f .lfsconfig "lfs.<URL>.access" basic
 ```
 
-答え方4：鍵まで書くときは、次を bash（Windows では Git Bash）で実行し、鍵を貼って Enter を押す。貼った鍵は画面に出ず、コマンドの履歴にも残らない。`access` は要らない。
+答え方4：鍵まで書くときは、次を bash（Windows では Git Bash）で実行し、鍵を貼って Enter を押す。`read` の後ろに行を足さない。まとめて貼ると、次の行を鍵として読む。貼った鍵は画面に出ず、コマンドの履歴にも残らない。`access` は要らない。
 
 ```bash
-read -rs K && git config -f .lfsconfig lfs.url "https://<キーID>:$K@<プロキシ>/<エンドポイント>/<バケット>"; unset K
 git config -f .lfsconfig lfs.locksverify false
+read -rs K && git config -f .lfsconfig lfs.url "https://<キーID>:$K@<プロキシ>/<エンドポイント>/<バケット>"; unset K
 ```
 
 答え方5：[R2 の鍵の作り方](https://developers.cloudflare.com/r2/api/tokens/)。ダッシュボードの「R2 object storage」の「API Tokens」の「Manage」から作る。
