@@ -19,7 +19,7 @@ sources:
     checked: "2026-12-17"
 ---
 
-# S3互換ストレージの使い方の理由
+# R2とプロキシの使い方の理由
 
 [判断ファイル](../references/s3-proxy.md)
 
@@ -47,9 +47,9 @@ sources:
 
 1. （知見）「Object Read & Write」の権限は、バケットを選んで絞れる。（出典：S3）
 
-### 5. URLは、`https://<プロキシ>/<ストレージのエンドポイント>/<バケット>` で組み立てる
+### 5. URLは、`https://<プロキシ>/<R2のエンドポイント>/<バケット>` で組み立てる
 
-1. （知見）README の「Find your LFS server URL」の節に形が、「DigitalOcean/Linode: `service=s3` parameter」の節に例外がある。（出典：S1）
+1. （知見）README の「Find your LFS server URL」の節に形がある。（出典：S1）
 2. （知見）場所を限ったバケットには、その場所のエンドポイントからしかつなげない。（出典：S3）
 
 ### 6. ロックは使えないので、`.lfsconfig` で確かめるのをやめさせる

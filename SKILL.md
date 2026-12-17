@@ -2,7 +2,7 @@
 name: git-lfs-cloudflare-jayt-core-logic-skill
 description: "文脈: Git LFS と Cloudflare R2 による、バイナリアセットの安く効率の良い管理。種類: 中核判断。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.3.2"
+  skill-version: "0.4.0"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
@@ -12,11 +12,11 @@ metadata:
 
 | 判断名 | 扱うこと | ファイル | 依存する判断 | 計算 |
 |---|---|---|---|---|
-| LFSサーバーの選び方 | LFSの実体を、GitHub LFS と、S3互換ストレージ＋自前のプロキシのどちらに置くか | [server-choice.md](references/server-choice.md) | `server-limits.md` | — |
-| LFSサーバーの費用と上限 | LFSの実体を置くサーバーを比べるとき、GitHub LFS とS3互換ストレージの費用と上限を、何で見積もるか | [server-limits.md](references/server-limits.md) | — | — |
-| S3互換ストレージの使い方 | S3互換ストレージをLFSのサーバーとして使うとき、プロキシとバケットをどう用意し、`.lfsconfig` のURLをどう組み立てるか | [s3-proxy.md](references/s3-proxy.md) | — | — |
+| LFSサーバーの前提 | LFSの実体を Cloudflare R2＋自前のプロキシに置く構築を始めてよいか、すでに動いているLFSサーバーをどう扱うか | [server-choice.md](references/server-choice.md) | — | — |
+| R2の費用と上限 | LFSの実体を Cloudflare R2 に置くとき、費用と1ファイルの上限を、何で見積もるか | [server-limits.md](references/server-limits.md) | — | — |
+| R2とプロキシの使い方 | Cloudflare R2 をLFSのサーバーとして使うとき、プロキシとバケットをどう用意し、`.lfsconfig` のURLをどう組み立てるか | [s3-proxy.md](references/s3-proxy.md) | — | — |
 | リポジトリの公開範囲と鍵の置き場 | アセットをLFSで管理するリポジトリを、公開と非公開のどちらで運用し、ストレージの鍵をどこに置き、いつ替えるか | [key-placement.md](references/key-placement.md) | — | — |
-| 鍵の渡し方 | S3互換ストレージの鍵を、メンバーの手元のgitにどう渡し、鍵を替えるときに何が起きるか | [credentials.md](references/credentials.md) | `key-placement.md`・`s3-proxy.md` | — |
+| 鍵の渡し方 | Cloudflare R2 の鍵を、メンバーの手元のgitにどう渡し、鍵を替えるときに何が起きるか | [credentials.md](references/credentials.md) | `key-placement.md`・`s3-proxy.md` | — |
 | LFSに入れるもの | リポジトリのファイルのうち、どれをLFSに入れ、どれを普通のgitに残し、どれをgitから外すか | [lfs-target.md](references/lfs-target.md) | — | — |
 | .gitattributes の書き方 | LFSの対象を `.gitattributes` に書くとき、どのパターンをどの順で書き、書いたものが効いているかをどう確かめるか | [gitattributes.md](references/gitattributes.md) | `lfs-target.md` | — |
 | 既存のファイルの移し方 | すでにcommitしたファイルをLFSへ移すとき・LFSのサーバーを替えるとき、どの方法で行い、何が壊れないようにするか | [migration.md](references/migration.md) | — | — |
