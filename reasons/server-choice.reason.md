@@ -18,7 +18,7 @@ sources:
     checked: "2026-12-17"
 ---
 
-# LFSサーバーの前提の理由
+# LFSサーバーの選び方の理由
 
 [判断ファイル](../references/server-choice.md)
 

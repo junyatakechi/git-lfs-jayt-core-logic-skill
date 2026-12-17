@@ -1,8 +1,8 @@
 ---
-name: git-lfs-cloudflare-jayt-core-logic-skill
-description: "文脈: Git LFS と Cloudflare R2 による、バイナリアセットの安く効率の良い管理。種類: 中核判断。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
+name: git-lfs-jayt-core-logic-skill
+description: "文脈: Git LFS による、バイナリアセットの安く効率の良い管理。種類: 中核判断。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.4.1"
+  skill-version: "0.4.2"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
@@ -12,7 +12,7 @@ metadata:
 
 | 判断名 | 扱うこと | ファイル | 依存する判断 | 計算 |
 |---|---|---|---|---|
-| LFSサーバーの前提 | LFSの実体を Cloudflare R2＋自前のプロキシに置く構築を始めてよいか、すでに動いているLFSサーバーをどう扱うか | [server-choice.md](references/server-choice.md) | — | — |
+| LFSサーバーの選び方 | LFSの実体をどこに置き、すでに動いているLFSサーバーをどう扱うか | [server-choice.md](references/server-choice.md) | — | — |
 | R2の費用と上限 | LFSの実体を Cloudflare R2 に置くとき、費用と1ファイルの上限を、何で見積もるか | [server-limits.md](references/server-limits.md) | — | — |
 | R2とプロキシの使い方 | Cloudflare R2 をLFSのサーバーとして使うとき、プロキシとバケットをどう用意し、`.lfsconfig` のURLをどう組み立てるか | [s3-proxy.md](references/s3-proxy.md) | — | — |
 | リポジトリの公開範囲と鍵の置き場 | アセットをLFSで管理するリポジトリを、公開と非公開のどちらで運用し、ストレージの鍵をどこに置き、いつ替えるか | [key-placement.md](references/key-placement.md) | — | — |
