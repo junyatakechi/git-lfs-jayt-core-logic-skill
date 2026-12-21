@@ -17,6 +17,10 @@ sources:
     name: "Cloudflare Workers: Migrate from Pages to Workers"
     url: "https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/"
     checked: "2026-12-17"
+  S5:
+    name: "Cloudflare Workers: workers.dev"
+    url: "https://developers.cloudflare.com/workers/configuration/routing/workers-dev/"
+    checked: "2026-12-21"
 ---
 
 # R2とプロキシの使い方の理由
@@ -42,6 +46,8 @@ sources:
 
 1. （知見）wrangler 4.175.0 で、元のリポジトリのまま `deploy --dry-run` をすると失敗し、引数で補うと通った。（実測：2026-12-17〜2026-12-17・2件）
 2. （知見）Pages から Workers への移し方が案内されていて、Workers にしか無い機能がある。（出典：S4）
+3. （原因）新しいアカウントに wrangler 4.176.0 で出すと、サブドメインが無くて止まった。エラー文のURLは404で、Workers & Pages のページでサブドメインを確かめてから出すと通った。（発生日：2026-12-21）
+4. （知見）「Configure `workers.dev`」の節は、サブドメインを Workers & Pages のページで変えるとしている。（出典：S5）
 
 ### 4. バケットは、リポジトリごとに1つ作る
 

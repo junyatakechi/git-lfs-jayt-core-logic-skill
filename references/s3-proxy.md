@@ -28,6 +28,8 @@ R2 は、LFSのAPIを話さないので、間にプロキシ（[git-lfs-s3-proxy
 
 Cloudflare Workers には、`wrangler deploy` で出す。元のリポジトリには `wrangler.toml` が無く、そのまま出すと「Could not detect a directory containing static files」で失敗する。スクリプトの名前・Worker の名前・互換の日付を、引数か `wrangler.toml` で補う。新しく作るなら、Cloudflare が新しい機能を足している Workers にし、元の説明にある Pages にしなくてよい。すでに Pages で動いているものは、そのまま使ってよい。
 
+初めて Workers を使うアカウントには、公開に使う workers.dev のサブドメインが無く、`wrangler deploy` が「You need to register a workers.dev subdomain」で止まる。先に、ダッシュボードの Workers & Pages のページで、サブドメインがあるかを確かめる。エラー文にある登録のページ（`/workers/onboarding`）は開けないので、案内しない。サブドメインはアカウント全体で1つを共用するので、AIエージェントが名前を決めずに、指示者に決めてもらう。
+
 ### 4. バケットは、リポジトリごとに1つ作る
 
 バケットは、リポジトリごとに分ける。R2 の鍵の権限はバケットの単位で絞るので、1つのバケットを共用すると、1つの鍵で全部のリポジトリの実体を読み書きできる。実体の名前はハッシュだけなので、共用したあとに、どのリポジトリのものかを名前で見分けて消すこともできない。
