@@ -15,7 +15,7 @@ git は GitHub に置いたまま、実体だけを、転送が無料の Cloudfl
 プロジェクトのフォルダで、Claude Code では `.claude/skills/` に、Codex では `.agents/skills/` にクローンする。
 
 ```bash
-git clone https://github.com/junyatakechi/git-lfs-jayt-core-logic-skill.git .claude/skills/git-lfs-jayt-core-logic-skill
+git clone https://github.com/takechi-labs/git-lfs-jayt-core-logic-skill.git .claude/skills/git-lfs-jayt-core-logic-skill
 ```
 
 ## セットアップ
